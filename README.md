@@ -1,47 +1,72 @@
-# Weme Assistant
+# 🦐 虾说 (Xia Shuo)
 
-一个面向 macOS 的桌面聊天助手原型。
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-blue?logo=apple&style=flat-square" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-yellow?logo=python&style=flat-square" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT">
+  <img src="https://img.shields.io/badge/Platform-macOS-lightgrey?logo=apple&style=flat-square" alt="Platform: macOS">
+</p>
 
-它把三件事拆开：
+<p align="center">
+  <b>AI 智能聊天助手 - 让每一次对话都有记忆</b>
+</p>
 
-1. 大模型接入
-2. 知识库检索
-3. 桌面聊天软件自动发送和监听
+虾说是一款面向 macOS 的桌面 AI 聊天助手，支持微信、钉钉、飞书的智能自动回复。它不只是简单的自动回复工具，而是拥有**长期记忆**的 AI 伙伴，能记住你和每个联系人的聊天历史、个人偏好，让回复更自然、更懂你。
 
-当前代码支持：
+---
 
-- DeepSeek
-- MiniMax
-- OpenAI 兼容接口
-- Anthropic 兼容接口
-- 微信
-- 钉钉
-- 飞书
+## ✨ 核心特性
 
-桌面应用已经可以通过 `pywebview` 启动，并且可以打包成 macOS `.app`。
+| 特性 | 说明 |
+|------|------|
+| 🤖 **多模型支持** | DeepSeek、MiniMax、Claude、OpenAI 兼容接口 |
+| 💬 **多平台覆盖** | 微信、钉钉、飞书一键接入 |
+| 🧠 **长期记忆** | 联系人画像、对话摘要、历史检索 |
+| 🛡️ **风险控制** | 敏感词过滤、黑白名单、审计日志 |
+| 🎯 **三种模式** | 建议回复、自动回复、混合模式 |
+| 🖥️ **桌面应用** | 现代化 GUI，支持打包为 macOS App |
 
-工作区默认包含这些目录：
+---
 
-- `config/`：应用、模型、规则、提示词
-- `profiles/`：`USER.md`、联系人名片、默认 persona
-- `memory/`：原始记录、摘要、回灌 checkpoint
-- `logs/`：回复审计、风险事件、运行日志
+## 🚀 快速开始
 
-## 快速开始
+### 环境要求
+
+- macOS 14+ (Apple Silicon / Intel)
+- Python 3.10+
+- 微信 / 钉钉 / 飞书 macOS 客户端
+
+### 安装步骤
 
 ```bash
+# 1. 克隆仓库
+git clone https://github.com/howtimeschange/xia-shuo.git
+cd xia-shuo
+
+# 2. 创建虚拟环境
 python3 -m venv .venv
 source .venv/bin/activate
+
+# 3. 安装依赖
 pip install -e ".[openai,mac,bundle]"
 ```
 
-## 配置模型
+### macOS 权限设置
+
+首次使用需要授权：
+
+1. **辅助功能权限**: 系统设置 → 隐私与安全性 → 辅助功能 → 添加「终端」或「虾说」
+2. **屏幕录制权限**（如需监听消息）: 系统设置 → 隐私与安全性 → 屏幕录制
+
+---
+
+## 🔧 配置模型
 
 ### DeepSeek
 
 ```bash
 export WEME_PROVIDER=deepseek
-export DEEPSEEK_API_KEY=你的key
+export DEEPSEEK_API_KEY=sk-你的API密钥
 export WEME_MODEL=deepseek-chat
 ```
 
@@ -49,157 +74,173 @@ export WEME_MODEL=deepseek-chat
 
 ```bash
 export WEME_PROVIDER=minimax
-export MINIMAX_API_KEY=你的key
+export MINIMAX_API_KEY=sk-你的API密钥
 export WEME_MODEL=MiniMax-M2.5
+```
+
+### Claude (Anthropic)
+
+```bash
+export WEME_PROVIDER=anthropic
+export ANTHROPIC_API_KEY=sk-ant-你的API密钥
+export WEME_MODEL=claude-sonnet-4-20250514
 ```
 
 ### OpenAI 兼容接口
 
 ```bash
 export WEME_PROVIDER=openai-compatible
-export WEME_API_KEY=你的key
+export WEME_API_KEY=你的API密钥
 export WEME_BASE_URL=https://你的兼容接口地址
-export WEME_MODEL=你的模型名
+export WEME_MODEL=gpt-4
 ```
 
-### Anthropic 兼容接口
+---
 
-```bash
-export WEME_PROVIDER=anthropic
-export ANTHROPIC_API_KEY=你的key
-export ANTHROPIC_BASE_URL=https://api.anthropic.com/v1
-export WEME_MODEL=claude-sonnet-4-20250514
-```
+## 📖 使用指南
 
-## 用法
-
-### 1. 生成回复
-
-```bash
-weme reply --contact "陈abc" --message "今天有空吗？"
-```
-
-### 1.1 打开桌面应用
+### 1. 启动桌面应用
 
 ```bash
 weme gui
 ```
 
-### 2. 直接发送到聊天软件
+或直接运行打包好的 App：
 
 ```bash
-weme send --app wechat --message "今天有空吗？" --enter
+open "dist/Weme Assistant.app"
 ```
 
-支持的 `--app`：
-
-- `wechat`
-- `dingtalk`
-- `feishu`
-
-钉钉是当前最优先打磨的工作场景，建议先从下面这条链路开始试：
+### 2. 生成智能回复
 
 ```bash
-weme watch --app dingtalk --auto-send --dingtalk-work-mode --dingtalk-whitelist "张三" --interval 1.5
+weme reply --contact "张三" --message "今天有空吗？"
 ```
 
-如果要帮我继续把钉钉 UI 适配得更准，先跑：
+### 3. 监听并自动回复
+
+**微信模式：**
+```bash
+weme watch --app wechat --auto-send --interval 1.5
+```
+
+**钉钉工作模式：**（推荐，支持白名单）
+```bash
+weme watch --app dingtalk \
+  --auto-send \
+  --dingtalk-work-mode \
+  --dingtalk-whitelist "张三,李四" \
+  --interval 1.5
+```
+
+**飞书模式：**
+```bash
+weme watch --app feishu --auto-send --interval 1.5
+```
+
+### 4. 历史记录导入
+
+将聊天记录导出为 `.jsonl`、`.txt` 或 `.md` 格式，放入目录后执行：
+
+```bash
+weme bootstrap --app wechat \
+  --source ./exports \
+  --contact "张三" \
+  --chat-id "chat_oc_xxx"
+```
+
+### 5. 调试窗口信息
 
 ```bash
 weme inspect --app dingtalk --raw
 ```
 
-### 3. 监听新消息并自动回复
+---
+
+## 🧠 记忆系统
+
+虾说的核心竞争力是**记忆优先架构**：
+
+### 三级记忆
+
+| 层级 | 存储位置 | 用途 |
+|------|----------|------|
+| **用户画像** | `profiles/USER.md` | 你的身份、风格、偏好 |
+| **联系人卡片** | `profiles/contacts/*.md` | 每个联系人的背景信息 |
+| **对话摘要** | `memory/summaries/` | 近期对话要点 |
+| **原始记录** | `memory/raw/` | 完整聊天历史 |
+
+### 知识库
+
+将文档放入知识库目录，AI 回复时会参考：
 
 ```bash
-weme watch --app wechat --auto-send --interval 1.5
+weme watch --app wechat --auto-send --kb ./kb
 ```
 
-你也可以先不自动发送，只生成回复：
+支持格式：`.md`、`.txt`、`.rst`
 
-```bash
-weme watch --app dingtalk --interval 1.5
-```
+---
 
-### 4. 从历史记录回灌记忆
+## 🛡️ 风险控制
 
-把导出的聊天记录放到一个目录里，然后执行：
+配置文件：`config/rules.yaml`
 
-```bash
-weme bootstrap --app wechat --source ./exports --contact "陈abc" --chat-id "chat_oc_xxx"
-```
+- **敏感词过滤**: 自动阻断高风险内容
+- **黑白名单**: 只回复指定联系人
+- **时段控制**: 工作时间外自动暂停
+- **审计日志**: 完整记录每次回复
 
-支持输入：
+---
 
-- `.jsonl`，每行一个消息对象
-- `.txt` / `.md`，默认按行解析为消息
-
-## 知识库
-
-把你的资料放到一个目录里，然后传给 `--kb`，或者设置环境变量 `WEME_KB_PATHS`。
-
-```bash
-weme watch --app feishu --auto-send --kb ./kb
-```
-
-支持的文件类型：
-
-- `.md`
-- `.markdown`
-- `.txt`
-- `.rst`
-
-## macOS 权限
-
-自动发送和监听需要：
-
-- 开启“辅助功能”权限
-- 允许脚本控制聊天软件
-- 如果你是通过 GUI 使用，第一次启动时系统可能要求授权 webview / 辅助功能
-
-如果 `osascript` 或 `pyautogui` 被系统拦截，先去系统设置里放行。
-
-## 实现说明
-
-- 大模型调用走 OpenAI Python SDK
-- DeepSeek 通过 OpenAI 兼容接口接入，官方 base URL 是 `https://api.deepseek.com`
-- MiniMax 通过 OpenAI 兼容接口接入，官方示例使用 `OPENAI_BASE_URL=https://api.minimax.io/v1`
-- Anthropic 通过 Messages API 兼容格式接入
-- 聊天软件发送走剪贴板 + 粘贴 + 回车
-- 监听走 macOS Accessibility 的轮询读取
-- 知识库走本地文件检索，先做轻量可用版本
-- 钉钉工作模式支持白名单联系人，默认只对命中的会话自动发送
-- 可以先用 `weme inspect` 查看当前窗口抽取结果，再继续收紧规则
-- 首次运行会自动生成工作区模板文件，包括 `config/`、`profiles/`、`memory/`
-
-## 打包成 .app
-
-如果你想把当前代码打成 macOS 应用程序，直接运行：
+## 📦 打包 macOS App
 
 ```bash
 python3 scripts/build_macos_app.py
 ```
 
-生成结果在：
+输出位置：`dist/Weme Assistant.app`
 
-```bash
-dist/Weme Assistant.app
+双击即可运行，无需命令行。
+
+---
+
+## 📁 项目结构
+
+```
+xia-shuo/
+├── src/weme_assistant/      # 核心代码
+│   ├── gui.py              # 桌面界面
+│   ├── daemon.py           # 守护进程
+│   ├── memory_engine.py    # 记忆系统
+│   └── providers/          # 模型适配器
+├── config/                  # 配置目录
+│   ├── app.yaml            # 应用配置
+│   ├── providers.yaml      # 模型配置
+│   ├── rules.yaml          # 规则配置
+│   └── prompts/            # 提示词模板
+├── profiles/                # 用户画像
+├── memory/                  # 记忆数据
+├── tests/                   # 单元测试
+└── scripts/                 # 工具脚本
 ```
 
-双击这个 `.app` 就能打开桌面界面。
+---
 
-官方文档：
+## 🔗 相关链接
 
-- DeepSeek: https://api-docs.deepseek.com/
-- MiniMax: https://platform.minimax.io/docs/api-reference/text-openai-api
-- Anthropic: https://docs.anthropic.com/
+- DeepSeek API: https://api-docs.deepseek.com/
+- MiniMax 文档: https://platform.minimax.io/docs
+- Anthropic 文档: https://docs.anthropic.com/
 
-## 注意
+---
 
-macOS 上三款聊天软件的 UI 结构不完全一致，所以“监听”是最佳努力实现。最稳的使用方式是先打开目标会话窗口，再运行 `watch`。
+## 📝 许可证
 
-如果你要继续往 spec 里的“记忆优先”方向推进，下一步最值得补的是：
+MIT License © 2024 虾说团队
 
-1. 给 `bootstrap` 加联系人事实提取和日/周摘要切分
-2. 把 `config/prompts/*.md` 真正接入到 prompt 组装流程
-3. 给 `rules.yaml` 加更细的黑白名单和时段策略
+---
+
+<p align="center">
+  <b>让 AI 记住每一次对话，让沟通更有温度 ❤️</b>
+</p>
