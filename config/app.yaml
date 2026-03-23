@@ -1,0 +1,8 @@
+{
+  "provider": "mock",
+  "default_mode": "hybrid",
+  "context_window": 10,
+  "summary_window_days": 7,
+  "max_reply_chars": 120,
+  "timeout_ms": 12000
+}

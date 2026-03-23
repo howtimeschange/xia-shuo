@@ -1,0 +1,20 @@
+{
+  "whitelist_chats": [],
+  "blacklist_chats": [],
+  "active_hours": {
+    "start": "08:00",
+    "end": "23:30"
+  },
+  "sensitive_keywords": [
+    "转账",
+    "借钱",
+    "合同",
+    "承诺",
+    "身份证",
+    "银行卡",
+    "手机号",
+    "法律",
+    "医疗"
+  ],
+  "max_auto_replies_per_hour": 30
+}

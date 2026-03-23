@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weme-assistant"
+version = "0.1.0"
+description = "A mac-friendly AI reply assistant for WeChat-style conversations"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+mac = ["pyautogui>=0.9.54", "pywebview>=5.0"]
+bundle = ["pyinstaller>=6.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+weme = "weme_assistant.cli:main"
+weme-gui = "weme_assistant.gui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
